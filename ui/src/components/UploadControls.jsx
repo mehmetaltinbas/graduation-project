@@ -32,6 +32,7 @@ export default function UploadControls({
             isPlaying={video.isPlaying}
             isDetecting={video.isDetecting}
             onFileChange={video.handleFileChange}
+            onLoadSample={video.loadSample}
             onPlayPause={video.handlePlayPause}
             onToggleDetection={video.handleToggleDetection}
         />
@@ -40,6 +41,7 @@ export default function UploadControls({
             file={image.file}
             loading={result.loading}
             onFileChange={image.handleFileChange}
+            onLoadSample={image.loadSample}
             onDetect={image.runDetection}
         />
     );

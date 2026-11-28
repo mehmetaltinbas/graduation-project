@@ -1,6 +1,8 @@
 import axios from "axios";
 import { useEffect, useRef, useState } from "react";
 import { API_URL } from "../constants/api-url.constant";
+import { SAMPLE_IMAGES } from "../constants/samples.constant";
+import { fetchRandomSample } from "../utils/fetch-sample.util";
 
 export function useImageDetection(result) {
     const { setDetections, setImageDims, setLoading, setError, setLastLatencyMs, reset: resetResult } = result;
@@ -21,14 +23,25 @@ export function useImageDetection(result) {
         return () => URL.revokeObjectURL(next);
     }, [file]);
 
-    const handleFileChange = (e) => {
-        const nextFile = e.target.files[0] || null;
-        if (!nextFile) return;
-
+    const selectFile = (nextFile) => {
         requestInFlightRef.current = false;
         detectionRunIdRef.current += 1;
         resetResult();
         setFile(nextFile);
+    };
+
+    const handleFileChange = (e) => {
+        const nextFile = e.target.files[0] || null;
+        if (!nextFile) return;
+        selectFile(nextFile);
+    };
+
+    const loadSample = async () => {
+        try {
+            selectFile(await fetchRandomSample(SAMPLE_IMAGES, file?.name));
+        } catch (err) {
+            setError(err.message);
+        }
     };
 
     const runDetection = async () => {
@@ -74,6 +87,7 @@ export function useImageDetection(result) {
         file,
         url,
         handleFileChange,
+        loadSample,
         runDetection,
         reset,
     };

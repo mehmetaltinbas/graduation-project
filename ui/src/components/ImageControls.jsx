@@ -2,6 +2,7 @@ export function ImageMainControls({
     file,
     loading,
     onFileChange,
+    onLoadSample,
     onDetect,
 }) {
     return (
@@ -15,6 +16,13 @@ export function ImageMainControls({
                     className="hidden"
                 />
             </label>
+
+            <button
+                onClick={onLoadSample}
+                className="rounded-full bg-white/10 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-white/20"
+            >
+                Try a Sample
+            </button>
 
             {file && (
                 <>
