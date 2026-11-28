@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { API_URL } from "../constants/api-url.constant";
 import { MAX_FRAME_EDGE } from "../constants/max-frame-edge.constant";
-import { SAMPLE_VIDEOS } from "../constants/samples.constant";
 import { WS_URL } from "../constants/wd-url.constant";
 import { drawDetections } from "../utils/draw-detections.util";
-import { fetchRandomSample } from "../utils/fetch-sample.util";
+import { fetchSample } from "../utils/fetch-sample.util";
 
 export function useVideoDetection(result) {
     const { setDetections, setImageDims, setLoading, setError, setLastLatencyMs, reset: resetResult } = result;
@@ -273,9 +272,9 @@ export function useVideoDetection(result) {
         selectFile(nextFile);
     };
 
-    const loadSample = async () => {
+    const loadSample = async (name) => {
         try {
-            selectFile(await fetchRandomSample(SAMPLE_VIDEOS, file?.name));
+            selectFile(await fetchSample(name));
         } catch (err) {
             setError(err.message);
         }

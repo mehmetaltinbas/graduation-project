@@ -1,3 +1,6 @@
+import { SAMPLE_IMAGES } from "../constants/samples.constant";
+import SamplePicker from "./SamplePicker";
+
 export function ImageMainControls({
     file,
     loading,
@@ -17,12 +20,12 @@ export function ImageMainControls({
                 />
             </label>
 
-            <button
-                onClick={onLoadSample}
-                className="rounded-full bg-white/10 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-white/20"
-            >
-                Try a Sample
-            </button>
+            <SamplePicker
+                samples={SAMPLE_IMAGES}
+                kind="image"
+                currentName={file?.name}
+                onSelect={onLoadSample}
+            />
 
             {file && (
                 <>

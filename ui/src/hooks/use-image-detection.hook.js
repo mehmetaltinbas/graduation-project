@@ -1,8 +1,7 @@
 import axios from "axios";
 import { useEffect, useRef, useState } from "react";
 import { API_URL } from "../constants/api-url.constant";
-import { SAMPLE_IMAGES } from "../constants/samples.constant";
-import { fetchRandomSample } from "../utils/fetch-sample.util";
+import { fetchSample } from "../utils/fetch-sample.util";
 
 export function useImageDetection(result) {
     const { setDetections, setImageDims, setLoading, setError, setLastLatencyMs, reset: resetResult } = result;
@@ -36,9 +35,9 @@ export function useImageDetection(result) {
         selectFile(nextFile);
     };
 
-    const loadSample = async () => {
+    const loadSample = async (name) => {
         try {
-            selectFile(await fetchRandomSample(SAMPLE_IMAGES, file?.name));
+            selectFile(await fetchSample(name));
         } catch (err) {
             setError(err.message);
         }

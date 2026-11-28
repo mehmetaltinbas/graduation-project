@@ -1,3 +1,6 @@
+import { SAMPLE_VIDEOS } from "../constants/samples.constant";
+import SamplePicker from "./SamplePicker";
+
 export function VideoMainControls({
     file,
     isPlaying,
@@ -19,12 +22,12 @@ export function VideoMainControls({
                 />
             </label>
 
-            <button
-                onClick={onLoadSample}
-                className="rounded-full bg-white/10 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-white/20"
-            >
-                Try a Sample
-            </button>
+            <SamplePicker
+                samples={SAMPLE_VIDEOS}
+                kind="video"
+                currentName={file?.name}
+                onSelect={onLoadSample}
+            />
 
             {file && (
                 <>
