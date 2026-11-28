@@ -15,24 +15,24 @@ export function VideoStatsControls({
     if (!file) return null;
 
     return (
-        <div className="flex items-center gap-3 flex-wrap">
-            <span className="inline-block shrink-0 w-32 text-xs text-white/50">
+        <div className="grid grid-cols-2 items-center gap-x-3 gap-y-2 sm:flex sm:flex-wrap">
+            <span className="inline-block shrink-0 sm:w-32 text-xs text-white/50">
                 Frames sent: {sentFrameCount}
             </span>
 
-            <span className="inline-block shrink-0 w-40 text-xs text-white/50">
+            <span className="inline-block shrink-0 sm:w-40 text-xs text-white/50">
                 Last latency: {lastLatencyMs === null ? "-" : `${lastLatencyMs}ms`}
             </span>
 
-            <span className="inline-block shrink-0 w-24 text-xs text-white/50">
+            <span className="inline-block shrink-0 sm:w-24 text-xs text-white/50">
                 Session: {sessionSeconds}s
             </span>
 
-            <span className="inline-block shrink-0 w-32 text-xs text-white/50">
+            <span className="inline-block shrink-0 sm:w-32 text-xs text-white/50">
                 Effective FPS: {effectiveFps}
             </span>
 
-            <span className="inline-flex shrink-0 w-50 justify-start">
+            <span className="col-span-2 inline-flex shrink-0 sm:w-50 justify-start">
                 <StatusBadge
                     hasError={hasError}
                     loading={loading}

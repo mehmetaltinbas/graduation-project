@@ -29,17 +29,17 @@ export default function SamplePicker({ samples, kind, currentName, onSelect }) {
     };
 
     return (
-        <div ref={rootRef} className="relative">
+        <div ref={rootRef} className="flex-1 sm:relative sm:flex-none">
             <button
                 onClick={() => setOpen((v) => !v)}
                 aria-expanded={open}
-                className="rounded-full bg-white/10 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-white/20"
+                className="w-full whitespace-nowrap rounded-full bg-white/10 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-white/20"
             >
                 Try a Sample
             </button>
 
             {open && (
-                <div className="absolute left-0 top-full z-20 mt-2 w-[min(90vw,28rem)] rounded-2xl border border-white/10 bg-neutral-900 p-3 shadow-xl">
+                <div className="absolute inset-x-0 top-full z-20 mt-2 sm:right-auto sm:w-md max-h-[70vh] overflow-y-auto rounded-2xl border border-white/10 bg-neutral-900 p-3 shadow-xl">
                     <p className="mb-2 px-1 text-xs text-white/50">
                         Choose a sample {kind}
                     </p>
